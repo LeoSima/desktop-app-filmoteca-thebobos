@@ -52,3 +52,6 @@ Thumbs.db
 *.log
 .env
 .env.local
+
+# Ignorar arquivos de propriedades sensíveis no backend
+backend-java/src/main/resources/application.properties
