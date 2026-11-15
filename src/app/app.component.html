@@ -28,6 +28,31 @@
 			<p class="subtitle">Filmes trazidos diretamente do histórico do bot para o seu desktop.</p>
 		</header>
 
+		<div class="controls-bar">
+			<div class="search-box">
+				<input 
+					type="text" 
+					placeholder="Pesquisar filme por nome..." 
+					[(ngModel)]="filtroNome"
+					(keyup.enter)="aplicarFiltro()"
+				/>
+				<button class="btn-action" (click)="aplicarFiltro()">🔍 Buscar</button>
+			</div>
+
+			<div class="sort-box">
+				<label>Ordenar por:</label>
+				<button class="btn-sort" (click)="mudarOrdenacao('id')">
+					ID @if(sortBy === 'id') { <span>{{ direction === 'asc' ? '⬆️' : '⬇️' }}</span> }
+				</button>
+				<button class="btn-sort" (click)="mudarOrdenacao('nome')">
+					Nome @if(sortBy === 'nome') { <span>{{ direction === 'asc' ? '⬆️' : '⬇️' }}</span> }
+				</button>
+				<button class="btn-sort" (click)="mudarOrdenacao('data')">
+					Data @if(sortBy === 'data') { <span>{{ direction === 'asc' ? '⬆️' : '⬇️' }}</span> }
+				</button>
+			</div>
+		</div>
+
 		@if (carregando) {
 			<div class="feedback-box">
 				<p>Carregando sugestões do servidor Java...</p>
@@ -61,6 +86,27 @@
 						<p>Nenhum filme cadastrado no banco de dados ainda.</p>
 					</div>
 				}
+			</div>
+
+			<div class="pagination-bar">
+				<div class="page-size-selector">
+					<span>Itens por página:</span>
+					<select [(ngModel)]="tamanhoPagina" (change)="mudarTamanhoPagina($event)">
+						@for (size of opcoesTamanhoPagina; track size) {
+							<option [value]="size">{{ size }}</option>
+						}
+					</select>
+				</div>
+
+				<div class="page-info">
+					<span>Total: <strong>{{ totalElementos }}</strong> filmes</span>
+					<span>Página <strong>{{ paginaAtual + 1 }}</strong> de <strong>{{ totalPaginas || 1 }}</strong></span>
+				</div>
+
+				<div class="page-buttons">
+					<button class="btn-page" [disabled]="paginaAtual === 0" (click)="paginaAnterior()">◀ Anterior</button>
+					<button class="btn-page" [disabled]="paginaAtual >= totalPaginas - 1" (click)="proximaPagina()">Próxima ▶</button>
+				</div>
 			</div>
 		}
 	</main>
