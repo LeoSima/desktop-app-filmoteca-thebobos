@@ -13,8 +13,13 @@
     "windows": [
       {
         "title": "desktop-app-filmoteca-thebobos",
-        "width": 800,
-        "height": 600
+        "width": 1280,
+        "height": 720,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
+        "decorations": true,
+        "maximized": true
       }
     ],
     "security": {

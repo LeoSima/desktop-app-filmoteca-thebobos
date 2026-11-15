@@ -1,21 +1,49 @@
-<main class="container">
-  <h1>Welcome to Tauri + Angular!</h1>
+<div class="app-container">
+	<aside class="sidebar">
+		<div class="sidebar-header">
+			<h2>🎬 Filmoteca TheBobo's</h2>
+			<span class="badge">Desktop</span>
+		</div>
+		
+		<nav class="sidebar-nav">
+			<ul>
+				<li *ngFor="let item of menuItems" [class.active]="item.active">
+					<span class="icon">{{ item.icon }}</span>
+					<span class="label">{{ item.name }}</span>
+				</li>
+			</ul>
+		</nav>
 
-  <div class="row">
-    <a href="https://tauri.app" target="_blank">
-      <img src="/assets/tauri.svg" class="logo tauri" alt="Tauri logo" />
-    </a>
-    <a href="https://angular.io" target="_blank">
-      <img src="/assets/angular.svg" class="logo angular" alt="Angular logo" />
-    </a>
-  </div>
-  <p>Click on the logos to learn more about the frameworks</p>
+		<div class="sidebar-footer">
+			<div class="user-status">
+				<span class="status-dot"></span>
+				<span class="user-name">Conectado ao PostgreSQL</span>
+			</div>
+		</div>
+	</aside>
 
-  <form class="row" (submit)="greet($event, greetInput.value)">
-    <input #greetInput id="greet-input" placeholder="Enter a name..." />
-    <button type="submit">Greet</button>
-  </form>
-  <p>{{ greetingMessage() }}</p>
+	<main class="main-content">
+		<header class="top-bar">
+			<h1>Bem-vindo de volta!</h1>
+			<p class="subtitle">Gerencie suas listas, descubra novos filmes e divirta-se com os amigos.</p>
+		</header>
 
-  <router-outlet />
-</main>
+		<section class="welcome-banner">
+			<div class="banner-content">
+				<h2>O que vamos assistir hoje?</h2>
+				<p>Seu bot do Discord agora virou um aplicativo desktop completo. Use o sorteador ou explore suas sugestões cadastradas.</p>
+				<button class="btn-primary">🎲 Sortear Filme Agora</button>
+			</div>
+			<div class="banner-stats">
+				<div class="stat-card">
+					<span class="stat-number">--</span>
+					<span class="stat-label">Filmes Sugeridos</span>
+				</div>
+				<div class="stat-card">
+					<span class="stat-number">v1.0</span>
+					<span class="stat-label">Versão do MVP</span>
+				</div>
+			</div>
+		</section>
+	</main>
+</div>
