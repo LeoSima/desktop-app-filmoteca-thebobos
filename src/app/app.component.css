@@ -126,31 +126,6 @@ body {
 	margin-bottom: 30px;
 }
 
-/* Banner de Boas-Vindas */
-.welcome-banner {
-	background: linear-gradient(135deg, #2b2d31 0%, #1e1f22 100%);
-	border: 1px solid #3f4147;
-	border-radius: 12px;
-	padding: 30px;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
-.banner-content h2 {
-	color: #f2f3f5;
-	font-size: 1.4rem;
-	margin-bottom: 10px;
-}
-
-.banner-content p {
-	color: #949ba4;
-	max-width: 500px;
-	margin-bottom: 20px;
-	line-height: 1.5;
-}
-
 .btn-primary {
 	background-color: #8b5cf6;
 	color: white;
@@ -170,29 +145,80 @@ body {
 	transform: scale(0.98);
 }
 
-.banner-stats {
-	display: flex;
-	gap: 20px;
+/* Grid e Cards de Filmes */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
 }
 
-.stat-card {
-	background-color: #2b2d31;
-	border: 1px solid #3f4147;
-	padding: 20px;
-	border-radius: 8px;
-	text-align: center;
-	min-width: 120px;
+.movie-card {
+  background-color: #2b2d31;
+  border: 1px solid #3f4147;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.stat-number {
-	display: block;
-	color: #8b5cf6;
-	font-size: 1.5rem;
-	font-weight: bold;
-	margin-bottom: 5px;
+.movie-card:hover {
+  transform: translateY(-3px);
+  border-color: #8b5cf6;
 }
 
-.stat-label {
-	color: #949ba4;
-	font-size: 0.8rem;
+.movie-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.movie-title {
+  color: #f2f3f5;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.movie-id {
+  background-color: #1e1f22;
+  color: #949ba4;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.movie-footer {
+  border-top: 1px solid #3f414733;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #949ba4;
+}
+
+.movie-footer strong {
+  color: #dbdee1;
+}
+
+.feedback-box {
+  background-color: #2b2d31;
+  border: 1px solid #3f4147;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  color: #949ba4;
+  margin-top: 20px;
+}
+
+.feedback-box.error {
+  border-color: #f23f43;
+  color: #f23f43;
+}
+
+.feedback-box.error button {
+  margin-top: 15px;
 }

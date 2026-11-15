@@ -2,7 +2,7 @@
 	<aside class="sidebar">
 		<div class="sidebar-header">
 			<h2>🎬 Filmoteca TheBobo's</h2>
-			<span class="badge">Desktop</span>
+			<span class="badge">Beta</span>
 		</div>
 		
 		<nav class="sidebar-nav">
@@ -17,33 +17,51 @@
 		<div class="sidebar-footer">
 			<div class="user-status">
 				<span class="status-dot"></span>
-				<span class="user-name">Conectado ao PostgreSQL</span>
+				<span class="user-name">Neon DB Conectado</span>
 			</div>
 		</div>
 	</aside>
 
 	<main class="main-content">
 		<header class="top-bar">
-			<h1>Bem-vindo de volta!</h1>
-			<p class="subtitle">Gerencie suas listas, descubra novos filmes e divirta-se com os amigos.</p>
+			<h1>Lista de Filmes Sugeridos</h1>
+			<p class="subtitle">Filmes trazidos diretamente do histórico do bot para o seu desktop.</p>
 		</header>
 
-		<section class="welcome-banner">
-			<div class="banner-content">
-				<h2>O que vamos assistir hoje?</h2>
-				<p>Seu bot do Discord agora virou um aplicativo desktop completo. Use o sorteador ou explore suas sugestões cadastradas.</p>
-				<button class="btn-primary">🎲 Sortear Filme Agora</button>
+		@if (carregando) {
+			<div class="feedback-box">
+				<p>Carregando sugestões do servidor Java...</p>
 			</div>
-			<div class="banner-stats">
-				<div class="stat-card">
-					<span class="stat-number">--</span>
-					<span class="stat-label">Filmes Sugeridos</span>
-				</div>
-				<div class="stat-card">
-					<span class="stat-number">v1.0</span>
-					<span class="stat-label">Versão do MVP</span>
-				</div>
+		}
+
+		@if (erroConexao) {
+			<div class="feedback-box error">
+				<p>⚠️ {{ erroConexao }}</p>
+				<button class="btn-primary" (click)="carregarFilmes()">Tentar Novamente</button>
 			</div>
-		</section>
+		}
+
+		@if (!carregando && !erroConexao) {
+			<div class="movies-grid">
+				@for (filme of filmes; track filme.id) {
+					<div class="movie-card">
+						<div class="movie-header">
+							<span class="movie-title">{{ filme.nomeFilme }}</span>
+							<span class="movie-id">#{{ filme.id }}</span>
+						</div>
+						<div class="movie-footer">
+							<span class="suggester">👤 Sugerido por: <strong>{{ filme.discordUserName }}</strong></span>
+							<span class="date">{{ filme.dataSugestao | date:'dd/MM/yyyy HH:mm' }}</span>
+						</div>
+					</div>
+				}
+
+				@if (filmes.length === 0) {
+					<div class="feedback-box">
+						<p>Nenhum filme cadastrado no banco de dados ainda.</p>
+					</div>
+				}
+			</div>
+		}
 	</main>
 </div>
