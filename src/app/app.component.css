@@ -28,25 +28,48 @@ body {
 }
 
 .sidebar-header {
-	padding: 24px 20px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid #35363c;
+	margin-bottom: 20px;
+}
+
+.brand-logo-container {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	border-bottom: 1px solid #3f414733;
+	gap: 12px;
+}
+
+.brand-logo {
+	width: 38px;
+	height: 38px;
+	flex-shrink: 0;
+	object-fit: contain;
+}
+
+.brand-title-group {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
 }
 
 .sidebar-header h2 {
-	color: #f2f3f5;
-	font-size: 1.2rem;
+	color: #fff;
+	font-size: 1.15rem;
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0;
 }
 
 .badge {
+	display: inline-block;
+	width: fit-content;
 	background-color: #8b5cf6;
 	color: #fff;
-	font-size: 0.7rem;
-	padding: 2px 6px;
-	border-radius: 4px;
-	font-weight: bold;
+	font-size: 0.72rem;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 6px;
 }
 
 .sidebar-nav {
