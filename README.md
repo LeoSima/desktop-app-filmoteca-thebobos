@@ -1,5 +1,7 @@
 # Filmoteca TheBobo's
 
+[![Esteira CI](https://github.com/LeoSima/desktop-app-filmoteca-thebobos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeoSima/desktop-app-filmoteca-thebobos/actions/workflows/ci.yml)
+
 Aplicação desktop multiplataforma para consultar, filtrar, ordenar e gerenciar sugestões de filmes trazidas do histórico do bot, construída com **Angular**, **Spring Boot** e **Tauri**, persistindo dados em **PostgreSQL (Neon DB)**.
 
 ## ✨ Funcionalidades
