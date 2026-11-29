@@ -12,10 +12,12 @@
 		
 		<nav class="sidebar-nav">
 			<ul>
-				<li *ngFor="let item of menuItems" [class.active]="item.active">
-					<span class="icon">{{ item.icon }}</span>
-					<span class="label">{{ item.name }}</span>
-				</li>
+				@for (item of menuItems; track $index) {
+					<li [class.active]="item.active">
+						<span class="icon">{{ item.icon }}</span>
+						<span class="label">{{ item.name }}</span>
+					</li>
+				}
 			</ul>
 		</nav>
 
@@ -45,7 +47,7 @@
 			</div>
 
 			<div class="sort-box">
-				<label>Ordenar por:</label>
+				<span>Ordenar por:</span>
 				<button class="btn-sort" (click)="mudarOrdenacao('id')">
 					ID @if(sortBy === 'id') { <span>{{ direction === 'asc' ? '⬆️' : '⬇️' }}</span> }
 				</button>

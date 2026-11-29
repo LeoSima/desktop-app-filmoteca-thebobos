@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component, OnInit, inject } from "@angular/core";
 import { FilmeSugerido } from "./filme.model";
 import { FilmeService } from "./filme.service";
 import { FormsModule } from "@angular/forms";
@@ -12,6 +12,9 @@ import { FormsModule } from "@angular/forms";
 	styleUrls: ["./app.component.css"],
 })
 export class AppComponent implements OnInit {
+	private filmeService = inject(FilmeService);
+	private cdr = inject(ChangeDetectorRef);
+
 	title = "Filmoteca TheBobo's";
 
 	menuItems = [
@@ -22,23 +25,18 @@ export class AppComponent implements OnInit {
 	];
 
 	filmes: FilmeSugerido[] = [];
-	carregando: boolean = true;
+	carregando = true;
 	erroConexao: string | null = null;
 
-	filtroNome: string = '';
-	paginaAtual: number = 0;
-	tamanhoPagina: number = 20;
-	totalPaginas: number = 0;
-	totalElementos: number = 0;
-	sortBy: string = 'id';
-	direction: string = 'asc';
+	filtroNome = '';
+	paginaAtual = 0;
+	tamanhoPagina = 20;
+	totalPaginas = 0;
+	totalElementos = 0;
+	sortBy = 'id';
+	direction = 'asc';
 
 	opcoesTamanhoPagina: number[] = [5, 20, 50, 100];
-
-	constructor(
-		private filmeService: FilmeService,
-		private cdr: ChangeDetectorRef
-	) {}
 
 	ngOnInit(): void {
 		this.carregarFilmes();
@@ -89,8 +87,13 @@ export class AppComponent implements OnInit {
 		this.carregarFilmes();
 	}
 
-	mudarTamanhoPagina(event: any): void {
-		this.tamanhoPagina = Number(event.target.value);
+	mudarTamanhoPagina(event: Event): void {
+		const select = event.target as HTMLSelectElement | null;
+		if (!select) {
+			return;
+		}
+
+		this.tamanhoPagina = Number(select.value);
 		this.paginaAtual = 0;
 		this.carregarFilmes();
 	}
