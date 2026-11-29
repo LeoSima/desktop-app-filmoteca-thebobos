@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-backend-jar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-java
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17 e Maven
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: backend-java/pom.xml
+
+      - name: Empacotar JAR do backend
+        run: mvn -B clean package
+
+      - name: Publicar JAR no GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: backend-java/target/*.jar

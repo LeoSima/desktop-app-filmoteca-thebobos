@@ -28,7 +28,15 @@ jobs:
       - name: Rodar testes e gerar relatório com JaCoCo
         run: mvn test
 
-  frontend-build:
+      - name: Publicar relatório HTML do JaCoCo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report
+          path: backend-java/target/site/jacoco
+          retention-days: 14
+
+  frontend-quality-and-build:
     runs-on: ubuntu-latest
 
     steps:
@@ -41,7 +49,11 @@ jobs:
           node-version: "22"
           cache: npm
 
-      - name: Instalar dependências e buildar Angular
-        run: |
-          npm ci
-          npm run build
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint do Angular
+        run: npm run lint
+
+      - name: Build do Angular
+        run: npm run build
